@@ -1,0 +1,14 @@
+PyMySQL>=1.1
+cryptography>=42
+psycopg2-binary==2.9.11
+pg8000>=1.31
+psycopg[binary]>=3.2
+pymongo>=4.6
+cassandra-driver>=3.29
+pyasyncore>=1.0.5; python_version >= "3.12"
+neo4j>=5.20
+sqlglot>=25.0
+sqlparse>=0.5
+Faker>=24.0
+google-genai>=1.0
+python-dotenv>=1.0

@@ -162,6 +162,6 @@ Antes de ejecutar el proceso se comprueba la conexión con los cinco motores. Lo
 ## Seguridad y comportamiento de los datos
 
 - **No subas `.env` a Git.** Contiene credenciales y está excluido por `.gitignore`. Sube únicamente `.env.example`, que sirve como plantilla y no debe contener secretos reales.
-- Los scripts SQL deben contener operaciones de esquema compatibles; las sentencias de inserción se omiten porque los datos los genera la aplicación. Las operaciones destructivas y los objetos cualificados se rechazan.
+- Los scripts SQL deben contener `CREATE TABLE`, `CREATE [UNIQUE] INDEX` y `ALTER TABLE`; los procedimientos, funciones y triggers no se admiten. Las sentencias de inserción se omiten porque los datos los genera la aplicación. Las operaciones destructivas y los objetos cualificados se rechazan.
 - Cada ejecución crea una base relacional nueva y destinos aislados en MongoDB y Cassandra. En Neo4j, los nodos y relaciones quedan identificados por ejecución.
 - Los datos y volúmenes de ejecuciones anteriores se conservan; detener los contenedores no elimina los volúmenes.

@@ -57,12 +57,12 @@ def quote(dialect, ident):
 
 def validate_with_rollback(script, dialect):
     """Valida en un área desechable y no modifica la base sandbox configurada."""
-    _check_supported_statements(script)
     st = ""
     conn = None
     scratch_db = None
     scratch_created = False
     try:
+        _check_supported_statements(script)
         if dialect == "postgres":
             conn = relational_conn(dialect)
             scratch_schema = f"poli_validation_{uuid.uuid4().hex}"

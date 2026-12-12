@@ -33,7 +33,9 @@ def fix_sql(script, dialect, error):
         f"ERROR DEL MOTOR:\n{error}\n\n"
         "Corrígelo conservando los nombres de tablas/columnas y la intención original. "
         "Define las tablas en un orden válido (las tablas padre antes que las hijas). "
-        "No agregues sentencias INSERT. Responde ÚNICAMENTE con el script SQL completo corregido, "
+        "La aplicación solo admite CREATE TABLE, CREATE [UNIQUE] INDEX y ALTER TABLE; "
+        "no incluyas procedimientos, funciones ni triggers. No agregues sentencias INSERT. "
+        "Responde ÚNICAMENTE con el script SQL completo corregido, "
         "sin explicaciones ni markdown.\n\nSCRIPT:\n" + script
     )
     return _strip_fences(ask(prompt))

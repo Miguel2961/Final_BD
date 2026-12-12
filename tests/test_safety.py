@@ -3,6 +3,7 @@ from unittest.mock import patch
 
 from src.agents.common import target_name
 from src.db.connections import _retry, _run_database_name
+from src.db import relational
 from src.db.relational import _check_supported_statements
 
 
@@ -32,6 +33,18 @@ class SqlSafetyTests(unittest.TestCase):
     def test_qualified_objects_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "cualificados"):
             _check_supported_statements("CREATE TABLE public.clientes (id INT)")
+
+    def test_unsupported_procedure_is_reported_as_validation_error(self):
+        script = (
+            "CREATE OR REPLACE PROCEDURE finalizar_cita() "
+            "LANGUAGE plpgsql AS $$ BEGIN UPDATE citas SET estado = 'ATENDIDA'; END; $$;"
+        )
+        with patch("src.db.relational.relational_conn") as connect:
+            error = relational.validate_with_rollback(script, "postgres")
+
+        self.assertIn("Sentencia SQL no permitida", error)
+        self.assertIn("CREATE OR REPLACE", error)
+        connect.assert_not_called()
 
 
 class DestinationNameTests(unittest.TestCase):
